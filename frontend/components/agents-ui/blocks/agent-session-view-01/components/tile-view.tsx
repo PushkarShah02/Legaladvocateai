@@ -104,8 +104,6 @@ export function TileLayout({
 
   const animationDelay = isChatOpen ? 0 : 0.15;
   const isAvatar = agentVideoTrack !== undefined;
-  const videoWidth = agentVideoTrack?.publication.dimensions?.width ?? 0;
-  const videoHeight = agentVideoTrack?.publication.dimensions?.height ?? 0;
 
   return (
     <div className="pointer-events-none absolute inset-x-0 top-8 bottom-32 z-50 md:top-12 md:bottom-40">
@@ -170,26 +168,15 @@ export function TileLayout({
                   layoutId="avatar"
                   initial={{
                     scale: 1,
-                    opacity: 1,
-                    maskImage:
-                      'radial-gradient(circle, rgba(0, 0, 0, 1) 0, rgba(0, 0, 0, 1) 20px, transparent 20px)',
-                    filter: 'blur(20px)',
+                    opacity: 0,
                   }}
                   animate={{
-                    maskImage:
-                      'radial-gradient(circle, rgba(0, 0, 0, 1) 0, rgba(0, 0, 0, 1) 500px, transparent 500px)',
-                    filter: 'blur(0px)',
+                    opacity: 1,
                     borderRadius: isChatOpen ? 6 : 12,
                   }}
                   transition={{
                     ...ANIMATION_TRANSITION,
                     delay: animationDelay,
-                    maskImage: {
-                      duration: 1,
-                    },
-                    filter: {
-                      duration: 1,
-                    },
                   }}
                   className={cn(
                     'overflow-hidden bg-black drop-shadow-xl/80',
@@ -197,10 +184,8 @@ export function TileLayout({
                   )}
                 >
                   <VideoTrack
-                    width={videoWidth}
-                    height={videoHeight}
                     trackRef={agentVideoTrack}
-                    className={cn(isChatOpen && 'size-[90px] object-cover')}
+                    className={isChatOpen ? 'size-[90px] object-cover' : 'block h-auto w-full'}
                   />
                 </motion.div>
               )}
